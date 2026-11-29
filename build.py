@@ -3,7 +3,7 @@
 Run:      python build.py
 Preview:  python -m http.server 4173 --directory docs
 
-Needs markdown-it-py and pygments. Nothing is fetched from the network, at build time or in the pages.
+Needs markdown-it-py and pygments. Nothing is fetched from the network at build time, and the pages load no scripts and set no cookies.
 """
 import datetime
 import html
@@ -110,7 +110,7 @@ def page(root, title, description, main, here=""):
 <footer class="foot">
   <div class="wrap foot-in">
     <span>{SITE}</span>
-    <span>No trackers. No external requests.</span>
+    <span>No trackers. No scripts. No cookies.</span>
   </div>
 </footer>
 </body>
@@ -125,9 +125,9 @@ def write(rel, text):
 
 
 def build():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    OUT.mkdir(exist_ok=True)
+    for old in OUT.iterdir():  # empty the folder but keep it: Windows refuses to remove a folder in use
+        shutil.rmtree(old) if old.is_dir() else old.unlink()
     (OUT / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve the files as they are
     (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")  # GitHub Pages: the site's own domain
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")

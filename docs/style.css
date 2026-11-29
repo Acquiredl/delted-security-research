@@ -1,5 +1,5 @@
 /* Delted Security Research. A terminal log: one monospace face throughout, one signal colour.
-   Fonts are the reader's own, so the pages make no request to anyone else. */
+   Fonts are the reader's own, so the pages load nothing from anyone else. */
 
 :root {
   --paper: #f2eee4;
