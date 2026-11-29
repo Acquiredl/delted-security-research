@@ -23,5 +23,6 @@ Then open http://localhost:4173. The build needs `markdown-it-py` and `pygments`
 
 ## Publishing
 
-Not set up yet. The plan is a GitHub repository with Pages serving the `docs/` folder of the main branch.
+The site is meant for https://delted.dev, served by GitHub Pages from the `docs/` folder. The build writes
+`docs/CNAME` with the domain.
 `docs/` is rebuilt from scratch on every build, so edit the markdown and never the HTML.

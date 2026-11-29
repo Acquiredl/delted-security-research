@@ -20,6 +20,7 @@ from pygments.util import ClassNotFound
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
 SITE = "Delted Security Research"
+DOMAIN = "delted.dev"
 WORDS_PER_MINUTE = 240
 
 
@@ -128,6 +129,7 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     (OUT / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve the files as they are
+    (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")  # GitHub Pages: the site's own domain
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
 
     posts = []
