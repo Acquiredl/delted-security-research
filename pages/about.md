@@ -12,3 +12,6 @@ networking, social engineering, bot farms manipulating the online discourse to d
 much more.
 
 Everything on this site is my own opinion and does not represent any group.
+
+If you want to reach me or share what you found, I am on
+[LinkedIn](https://www.linkedin.com/in/stephane-grondin/).
