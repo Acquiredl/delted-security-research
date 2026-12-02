@@ -1,4 +1,5 @@
 /* Delted Security Research. A terminal log: one monospace face throughout, one signal colour.
+   The signal colour is kept for the cursor, links, the current page, post and section numbers and the code edge.
    Fonts are the reader's own, so the pages load nothing from anyone else. */
 
 :root {
@@ -93,7 +94,6 @@ a:hover { color: var(--signal); }
 .post-head, .home-head { padding: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 24em; animation: rise .6s ease-out both; }
 .home-head { max-width: none; }
 .kicker { margin: 0 0 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.kicker time { color: var(--signal); }
 
 h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 700; margin: 0; text-wrap: balance; }
 .standfirst, .standfirst p { font-size: 1rem; line-height: 1.6; color: var(--ink-2); margin: 1.25rem 0 0; max-width: 88ch; }
@@ -108,7 +108,7 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing:
 .toc p { margin: 0 0 .75rem; color: var(--ink); }
 .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; font-size: .8rem; line-height: 1.4; }
 .toc li { counter-increment: toc; display: grid; grid-template-columns: 2.2em 1fr; padding: .25rem 0; }
-.toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: .68rem; color: var(--signal); padding-top: .12em; }
+.toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: .68rem; color: var(--ink-2); padding-top: .12em; }
 .toc a { text-decoration: none; color: var(--ink-2); }
 .toc a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); }
 
@@ -130,14 +130,14 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing:
 .prose > h2:first-child { border-top: 0; padding-top: 0; }
 .prose-plain h2::before { content: none; }
 .prose h3 { font-size: 1.05rem; line-height: 1.3; margin: 2.25rem 0 .75rem; }
-.prose h3::before { content: "> "; color: var(--signal); }
+.prose h3::before { content: "> "; color: var(--ink-2); }
 
 .prose ul { list-style: none; padding-left: 1.5em; }
 .prose ul > li { position: relative; margin-bottom: .5em; }
-.prose ul > li::before { content: ""; position: absolute; left: -1.3em; top: .68em; width: .42em; height: .42em; background: var(--signal); }
+.prose ul > li::before { content: ""; position: absolute; left: -1.3em; top: .68em; width: .42em; height: .42em; background: var(--ink-2); }
 .prose ol { padding-left: 1.5em; }
 .prose ol > li { margin-bottom: .5em; padding-left: .25em; }
-.prose ol > li::marker { font-family: var(--mono); font-size: .8em; color: var(--signal); }
+.prose ol > li::marker { font-family: var(--mono); font-size: .8em; color: var(--ink-2); }
 
 .prose :not(pre) > code { font-family: var(--mono); font-size: .94em; background: var(--paper-2); border: 1px solid var(--rule); padding: .08em .34em; overflow-wrap: anywhere; }
 
