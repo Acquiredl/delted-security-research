@@ -11,6 +11,7 @@
   --signal: #c8361a;
   --slab: #1b1916;
   --slab-ink: #ece5d6;
+  --ease: cubic-bezier(.22, 1, .36, 1);
   --mono: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
 
@@ -92,7 +93,7 @@ a:hover { color: var(--signal); }
 /* sizes used: .75 labels, .875 secondary, 1 body, 1.125, 1.25, 1.5 and the h1 clamp. No label goes under .75rem (12px). */
 .kicker, .label, .toc p, .log-n, .log-meta { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 
-.post-head, .home-head { padding: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 24em; animation: rise .6s ease-out both; }
+.post-head, .home-head { padding: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 24em; animation: rise .4s var(--ease) both; }
 .home-head { max-width: none; }
 .kicker { margin: 0 0 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
@@ -103,7 +104,7 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.12; letter-spacing:
 
 /* ---------- post layout ---------- */
 
-.post-grid { border-top: 1px solid var(--ink); padding-top: 2.5rem; animation: rise .6s .12s ease-out both; }
+.post-grid { border-top: 1px solid var(--ink); padding-top: 2.5rem; animation: rise .4s .06s var(--ease) both; }
 
 .toc { margin-bottom: 2.5rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); background: var(--paper-2); }
 .toc p { margin: 0 0 .75rem; color: var(--ink); }
@@ -160,9 +161,9 @@ pre .m, pre .mi, pre .mf, pre .l, pre .kc { color: #a5cdb6; }
 /* ---------- home ---------- */
 
 .label { margin: 0; padding-bottom: .75rem; border-bottom: 1px solid var(--ink); font-weight: 400; }
-.log { list-style: none; margin: 0 0 6rem; padding: 0; animation: rise .6s .12s ease-out both; }
-.log a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding-left .25s ease, background-color .25s ease; }
-.log a:hover { color: inherit; padding-left: .9rem; background: var(--paper-2); }
+.log { list-style: none; margin: 0 0 6rem; padding: 0; animation: rise .4s .06s var(--ease) both; }
+.log a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.log a:hover { color: inherit; }
 .log a:hover strong { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: .16em; }
 .log-n { color: var(--signal); }
 .log-body strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
