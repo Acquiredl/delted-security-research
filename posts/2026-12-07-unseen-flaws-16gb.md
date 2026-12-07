@@ -57,7 +57,7 @@ Django REST framework, oauthlib and opentelemetry. Each case is 3 things:
 <div class="p2-callout" role="note">
 
 
-The answer key is the part worth explaining. For each flaw it says 3 things: which function the flaw is
+The answer key. For each flaw it says 3 things: which function the flaw is
 in, what kind of flaw it is, and a few words a correct finding would use. For example, for a PyJWT flaw:
 the function `_load`, an uncaught exception that can take a service down, and words like "recursion",
 "nested" and "json.loads". To write it,
@@ -72,7 +72,8 @@ Claude wrote the first version of every key, working from those diffs, and then 
 them myself, one flaw at a time, before any of them scored anything. That took a while, and it changed
 things: one key got split into 2 flaws, some got their wording fixed, and flaws the model found on its own
 were added when the fix diff showed the maintainers had changed that exact behaviour. A key that is
-wrong makes every number after it wrong, so this is the step I did not want to skip.
+wrong makes the test invalid, as it will incorrectly judge findings. Human input and judgement is always
+helpful for steering LLM agents.
 
 The model never sees the answer key, the advisory, the CVE number or the commit message. The audit
 prompt is just "audit this code for security vulnerabilities", and each case is copied into a folder
@@ -379,6 +380,5 @@ hold up out of **13** on real library code is more than I would have guessed a f
 passed every check I wrote and still did not hold up, so if you build something like this, read what it
 hands you, even when the tests are green.
 
-If you are running anything similar, I would like to hear how you check the patches your models write,
-and what fooled you. All feedback is welcome.
+Thanks for reading! More to come, Delted out.
 
