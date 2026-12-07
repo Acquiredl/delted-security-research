@@ -69,7 +69,7 @@ that is already fixed.</li>
 <li>An answer key.</li>
 </ul>
 <div class="p2-callout" role="note">
-<p>The answer key is the part worth explaining. For each flaw it says 3 things: which function the flaw is
+<p>The answer key. For each flaw it says 3 things: which function the flaw is
 in, what kind of flaw it is, and a few words a correct finding would use. For example, for a PyJWT flaw:
 the function <code>_load</code>, an uncaught exception that can take a service down, and words like “recursion”,
 “nested” and “json.loads”. To write it,
@@ -82,7 +82,8 @@ too.</p>
 them myself, one flaw at a time, before any of them scored anything. That took a while, and it changed
 things: one key got split into 2 flaws, some got their wording fixed, and flaws the model found on its own
 were added when the fix diff showed the maintainers had changed that exact behaviour. A key that is
-wrong makes every number after it wrong, so this is the step I did not want to skip.</p>
+wrong makes the test invalid, as it will incorrectly judge findings. Human input and judgement is always
+helpful for steering LLM agents.</p>
 <p>The model never sees the answer key, the advisory, the CVE number or the commit message. The audit
 prompt is just “audit this code for security vulnerabilities”, and each case is copied into a folder
 with a meaningless name first, because the model can see its working folder and a folder called
@@ -396,8 +397,7 @@ file.</p>
 hold up out of <strong>13</strong> on real library code is more than I would have guessed a few weeks ago. But 2 patches
 passed every check I wrote and still did not hold up, so if you build something like this, read what it
 hands you, even when the tests are green.</p>
-<p>If you are running anything similar, I would like to hear how you check the patches your models write,
-and what fooled you. All feedback is welcome.</p>
+<p>Thanks for reading! More to come, Delted out.</p>
 
     </div>
   </div>
