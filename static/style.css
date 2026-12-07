@@ -191,3 +191,49 @@ pre .m, pre .mi, pre .mf, pre .l, pre .kc { color: #a5cdb6; }
   body { background: #fff; color: #000; }
   .prose pre { background: #fff; color: #000; border: 1px solid #000; }
 }
+
+/* ---------- post 2026-12-07 visuals (p2-): figures, inline SVG diagrams and definition callouts ----------
+   Scoped to p2- classes. Every colour is a site variable, so the light and dark schemes both work. */
+
+.p2-fig { margin: 2.25rem 0; }
+.p2-fig svg { display: block; width: 100%; height: auto; max-width: 34rem; font-family: var(--mono); overflow: visible; }
+.p2-fig figcaption { margin-top: .75rem; max-width: 34rem; font-size: .75rem; line-height: 1.5; color: var(--ink-2); }
+.p2-fig figcaption strong { color: var(--ink); }
+
+/* svg text: sizes are in viewBox units, the viewBoxes are 340 wide so a phone shows them near 1:1 */
+.p2-t { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.p2-s { font-size: 12px; fill: var(--ink-2); }
+.p2-k { font-size: 12px; letter-spacing: .08em; fill: var(--ink-2); }
+.p2-n { fill: var(--signal); font-weight: 600; }
+.p2-sig-t { fill: var(--signal); }
+.p2-on-solid { fill: var(--paper); }
+.p2-pill-t { fill: var(--ink); }
+
+/* svg shapes */
+.p2-box { fill: var(--paper-2); stroke: var(--rule); stroke-width: 1; }
+.p2-box-sig { fill: var(--paper-2); stroke: var(--signal); stroke-width: 1.5; }
+.p2-box-solid { fill: var(--ink-2); }
+.p2-frame { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.p2-line { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+.p2-line-sig { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+.p2-dash { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.p2-head { fill: var(--ink-2); }
+.p2-head-sig { fill: var(--signal); }
+.p2-pill-pass { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.p2-pill-fail { fill: none; stroke: var(--signal); stroke-width: 1.25; }
+.p2-bar-1 { fill: var(--ink-2); opacity: .4; }
+.p2-bar-2 { fill: var(--ink-2); }
+.p2-bar-3 { fill: var(--signal); }
+.p2-band { fill: var(--signal); opacity: .22; }
+.p2-dot { fill: var(--signal); }
+.p2-cell-up { fill: var(--signal); }
+.p2-cell-chk { fill: var(--ink-2); }
+.p2-cell-fail { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+
+/* definition callouts */
+.p2-callout { margin: 1.75rem 0; padding: 1rem 1.25rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 4px solid var(--signal); }
+.p2-callout > :last-child { margin-bottom: 0; }
+
+@media print {
+  .p2-callout { background: #fff; }
+}

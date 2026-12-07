@@ -36,6 +36,12 @@ def code_block(code, lang, _attrs):
 MD = MarkdownIt("commonmark", {"highlight": code_block, "typographer": True}).enable(["table", "smartquotes"])
 
 
+def visible_words(body):
+    """Words a reader reads: drawings (svg) and tags are left out, so a chart does not add minutes."""
+    text = re.sub(r"<svg\b.*?</svg>", " ", body, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", " ", text)).split()
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -137,7 +143,7 @@ def build():
         meta, text = load(path)
         body, contents = render(text)
         name = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
-        minutes = max(1, round(len(text.split()) / WORDS_PER_MINUTE))
+        minutes = max(1, round(len(visible_words(body)) / WORDS_PER_MINUTE))
         posts.append({**meta, "slug": name, "minutes": minutes})
         toc = "".join(f'<li><a href="#{a}">{html.escape(t)}</a></li>' for a, t in contents)
         main = f"""<article class="post">
