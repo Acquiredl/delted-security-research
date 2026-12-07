@@ -74,12 +74,21 @@ things: one key got split into 2 flaws, some got their wording fixed, and flaws 
 were added when the fix diff showed the maintainers had changed that exact behaviour. A key that is
 wrong makes every number after it wrong, so this is the step I did not want to skip.
 
+The model never sees the answer key, the advisory, the CVE number or the commit message. The audit
+prompt is just "audit this code for security vulnerabilities", and each case is copied into a folder
+with a meaningless name first, because the model can see its working folder and a folder called
+"cve-pyjwt-vuln" gives the game away. It does see the library's own file and function names, since
+that is the code.
+
 ## The pipeline, step by step
 
 The first post described the pipeline loosely. This time I want it to be followable, so here is every
 step, what goes in, and what comes out. Every step is a fresh model session with one job, run through the
-omp harness against Ollama, all on the same model: Qwen 3.8 27B abliterated, a text-only build, a 16K
-context window, and a 16-bit cache. In parentheses is the role's name in my files.
+omp harness against Ollama, all on the same model: Qwen 3.8 27B abliterated (huihui_ai's build,
+quantized to about 3 bits per weight, 14 GB on disk, so it fits the card with room for the cache), a
+text-only build, a 16K context window, and a 16-bit cache. "Abliterated" means the model's refusals were
+removed, not that it got better at security. [The last post](../local-ai-harness-16gb/) explains both, and
+why I picked it. In parentheses is the role's name in my files.
 
 <figure class="p2-fig">
 <svg viewBox="0 0 340 466" width="100%" role="img" aria-labelledby="p2-pipe-t">
